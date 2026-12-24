@@ -1,0 +1,48 @@
+erDiagram
+    STUDENTS ||--o{ ENROLLMENTS : joins
+    ROLES ||--o{ ENROLLMENTS : has
+    ROLES ||--o{ TASKS : contains
+    ENROLLMENTS ||--o{ SUBMISSIONS : makes
+    TASKS ||--o{ SUBMISSIONS : receives
+    ENROLLMENTS ||--o| CERTIFICATES : earns
+
+    STUDENTS {
+        int student_id PK
+        text full_name
+        text email UK
+        text college
+    }
+    ROLES {
+        int role_id PK
+        text title UK
+        int duration_weeks
+    }
+    ENROLLMENTS {
+        int enrollment_id PK
+        int student_id FK
+        int role_id FK
+        date start_date
+        text status
+    }
+    TASKS {
+        int task_id PK
+        int role_id FK
+        text title
+        int max_score
+    }
+    SUBMISSIONS {
+        int submission_id PK
+        int enrollment_id FK
+        int task_id FK
+        int role_id FK
+        int attempt_no
+        text link
+        text status
+        int score
+    }
+    CERTIFICATES {
+        int certificate_id PK
+        int enrollment_id FK,UK
+        text certificate_code UK
+        date issued_on
+    }
