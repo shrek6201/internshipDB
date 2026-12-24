@@ -2,8 +2,6 @@
 
 SQLite database tracking students, roles, tasks, submissions and certificates.
 
-Built as part of a Data Engineering and MLOps internship at NexLevr.
-
 ## Features
 - Relational schema with keys and constraints
 - Re-runnable CSV loader with row validation
